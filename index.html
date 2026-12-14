@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เค้าขอโทษนะคนดี ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6eb 0%, #fff5f7 50%, #fce4ec 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+      color: #4a2c35;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 105, 135, 0.28);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(219, 88, 122, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      animation: popIn 0.5s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe0e8;
+      color: #d6456c;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .emoji-hero {
+      font-size: 52px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 600;
+      color: #c93b61;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .message {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #5a3a44;
+      margin-bottom: 22px;
+    }
+
+    .gallery-section {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .gallery-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #c93b61;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .photo-item {
+      background: #fff7f9;
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 6px 16px rgba(219, 88, 122, 0.1);
+      border: 1px solid #ffe3ea;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(219, 88, 122, 0.18);
+    }
+
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #fce8ee;
+    }
+
+    .photo-caption {
+      font-size: 11.5px;
+      color: #6c4652;
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.35;
+      padding: 0 2px;
+    }
+
+    .promise-box {
+      background: #fff4f6;
+      border-left: 4px solid #ff6b8b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #633e49;
+      margin-bottom: 24px;
+    }
+
+    .promise-box strong {
+      color: #c93b61;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 52px;
+    }
+
+    button {
+      font-family: 'Prompt', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-forgive {
+      background: linear-gradient(135deg, #ff5e84, #e03e68);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(224, 62, 104, 0.3);
+    }
+
+    .btn-forgive:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(224, 62, 104, 0.38);
+    }
+
+    .btn-mad {
+      background: #f3e5e9;
+      color: #7a4e5b;
+    }
+
+    .btn-mad:hover {
+      background: #ebd5dc;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff0f4;
+      border: 1px dashed #ff7b98;
+      animation: popIn 0.35s ease-out;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-box h2 {
+      font-size: 20px;
+      color: #c93b61;
+      margin-bottom: 6px;
+    }
+
+    .result-box p {
+      font-size: 14px;
+      color: #5c3b45;
+      line-height: 1.6;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 12, 17, 0.78);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 440px;
+      width: 100%;
+      background: #fff;
+      border-radius: 22px;
+      padding: 14px;
+      text-align: center;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #1a1215;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #4a2c35;
+      font-weight: 500;
+    }
+
+    .lightbox-close {
+      margin-top: 12px;
+      background: #ff5e84;
+      color: #fff;
+      padding: 8px 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 460px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+
+  <main class="card">
+    <span class="badge">💌 จากใจเค้าถึงเธอ</span>
+    <div class="emoji-hero" id="heroEmoji">🥺👉👈</div>
+    <h1>เค้าขอโทษที่นิสัยไม่ดีเรามาปรับความเข้าใจกันนะ</h1>
+    <p class="message">
+      เค้ารู้ตัวแล้วนะว่าทำตัวไม่น่ารักและทำให้เธอไม่สบายใจ เค้าอยากคุยกันดีๆ รับฟังเธอให้มากขึ้น และไม่ปล่อยให้ความเข้าใจผิดมาทำให้เราห่างกันนะ
+    </p>
+
+    <section class="gallery-section">
+      <div class="gallery-title">📸 ความทรงจำน่ารักๆ ของเรา (กดดูรูปใหญ่ได้นะ)</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <div class="promise-box">
+      <strong>สัญญาจากเค้า:</strong>
+      จะใจเย็นลง ฟังเหตุผลของเธอให้มากขึ้น และค่อยๆ ปรับปรุงตัวให้ดีขึ้นกว่าเดิมนะ
+    </div>
+
+    <div class="btn-group" id="btnGroup">
+      <button class="btn-forgive" id="forgiveBtn">โอเค มาคุยกันดีๆ ❤️</button>
+      <button class="btn-mad" id="madBtn">ยังไม่หายงอน 😤</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <h2>ขอบคุณนะที่ยอมคุยกัน 🥰</h2>
+      <p id="resultText">
+        ดีใจมากเลยที่เธอยังให้โอกาสปรับความเข้าใจกัน เดี๋ยวพาไปหาอะไรอร่อยๆ กินไถ่โทษนะ!
+      </p>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <button class="lightbox-close" id="closeLightbox">ปิดรูป</button>
+    </div>
+  </div>
+
+  <script>
+    const memories = [
+      { src: '5385.jpg', caption: 'คนเล่นกีตาร์น่ารัก 🎸' },
+      { src: '5387.jpg', caption: 'รูปคู่สุดคิวท์ ✌️' },
+      { src: '5388.jpg', caption: 'ยิ้มนี้ที่คิดถึง 😊' },
+      { src: '5389.jpg', caption: 'มินิฮาร์ทให้เธอ 💕' },
+      { src: '5390.jpg', caption: 'เดินเล่นด้วยกัน 🌙' },
+      { src: '5392.jpg', caption: 'วิดีโอคอลแก้มป่อง 🥰' }
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    memories.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'photo-item';
+      card.innerHTML = `
+        <img src="${item.src}" alt="${item.caption}" />
+        <div class="photo-caption">${item.caption}</div>
+      `;
+      card.addEventListener('click', () => {
+        lightboxImg.src = item.src;
+        lightboxCaption.textContent = item.caption;
+        lightbox.classList.add('open');
+      });
+      galleryGrid.appendChild(card);
+    });
+
+    closeLightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    const heartsContainer = document.getElementById('hearts');
+    const heartSymbols = ['💗', '💖', '💕', '🌸', '❤️'];
+
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartSymbols[i % heartSymbols.length];
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${16 + Math.random() * 18}px`;
+      heart.style.animationDuration = `${7 + Math.random() * 7}s`;
+      heart.style.animationDelay = `${Math.random() * 6}s`;
+      heartsContainer.appendChild(heart);
+    }
+
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const madBtn = document.getElementById('madBtn');
+    const resultBox = document.getElementById('resultBox');
+    const btnGroup = document.getElementById('btnGroup');
+    const heroEmoji = document.getElementById('heroEmoji');
+
+    const madMessages = [
+      'งอนต่อได้ แต่อย่าปิดประตูคุยกันนะ 🥺',
+      'งั้นให้เค้าโอ๋กี่รอบดีครับ? 💕',
+      'ยอมแล้วจ้า ยอมรับฟังทุกอย่างเลย 🙏',
+      'กดปุ่มสีชมพูข้างๆ มาคุยกันน้าาา ❤️'
+    ];
+    let madCount = 0;
+    let forgiveScale = 1;
+
+    madBtn.addEventListener('click', () => {
+      madBtn.textContent = madMessages[madCount % madMessages.length];
+      madCount++;
+      forgiveScale = Math.min(forgiveScale + 0.12, 1.45);
+      forgiveBtn.style.transform = `scale(${forgiveScale})`;
+      heroEmoji.textContent = '😿💔';
+    });
+
+    forgiveBtn.addEventListener('click', () => {
+      btnGroup.style.display = 'none';
+      heroEmoji.textContent = '🥰🎉';
+      resultBox.classList.add('show');
+    });
+  </script>
+</body>
+</html>
